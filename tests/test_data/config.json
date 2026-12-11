@@ -1,0 +1,10 @@
+
+{
+  "base_url": "http://127.0.0.1:5000",
+  "headless": false,
+  "window_size": "1366,768",
+  "valid_user": {
+    "email": "student@shopeasy.com",
+    "password": "password123"
+  }
+}

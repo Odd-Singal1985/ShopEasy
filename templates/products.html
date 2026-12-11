@@ -1,0 +1,91 @@
+
+{% extends "base.html" %}
+{% block title %}Products - ShopEasy{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <h1>Smart Electronics, Simple Prices</h1>
+        <p>Explore audio gear, wearables, and everyday tech accessories.</p>
+        <a href="#product-grid" class="btn-hero">Shop Now</a>
+    </div>
+</section>
+
+<!-- Search Form -->
+<div class="search-container">
+    <form method="GET" action="{{ url_for('products') }}" id="search-form">
+        <input
+            type="text"
+            name="q"
+            id="search-input"
+            placeholder="Search products..."
+            value="{{ search_query }}"
+        >
+        <button type="submit" id="search-btn">Search</button>
+    </form>
+</div>
+
+<!-- Categories -->
+<div class="category-bar">
+    {% for cat in ['All', 'Audio', 'Wearables', 'Accessories'] %}
+    <a href="{{ url_for('products', category=cat, q=search_query) }}"
+       class="chip {% if selected_category == cat %}active{% endif %}"
+       id="cat-{{ cat|lower }}">
+        {{ cat }}
+    </a>
+    {% endfor %}
+</div>
+
+<!-- Product Display -->
+{% if products %}
+<div class="product-grid" id="product-grid">
+
+    {% for product in products %}
+    <div class="product-card" data-product-name="{{ product.name }}">
+
+        <img
+            src="{{ url_for('static', filename='images/' + product.image_filename) }}"
+            alt="{{ product.name }}"
+            class="product-img"
+        >
+
+        <div class="product-category">{{ product.category }}</div>
+
+        <h3 class="product-title">{{ product.name }}</h3>
+
+        <p class="product-desc">{{ product.description }}</p>
+
+        <div class="product-meta">
+            <span class="product-price">
+                ₹{{ "{:,}".format(product.price) }}
+            </span>
+            <span class="product-rating">★ {{ product.rating }}</span>
+        </div>
+
+        <!-- JavaScript Add to Cart -->
+        <button
+            type="button"
+            class="btn-primary add-to-cart-btn"
+            id="add-btn-{{ product.id }}"
+            onclick="addToCart({{ product.id }})">
+            Add to Cart
+        </button>
+
+    </div>
+    {% endfor %}
+
+</div>
+
+{% else %}
+
+<div class="empty-state" id="no-products-msg">
+    <h3>No products found</h3>
+    <p>Try searching with a different keyword or clearing the filter.</p>
+    <a href="{{ url_for('products') }}" class="btn-secondary">
+        View All Products
+    </a>
+</div>
+
+{% endif %}
+
+{% endblock %}

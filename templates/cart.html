@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Your Cart - ShopEasy{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Shopping Cart</h1>
+
+{% if items %}
+<div class="cart-layout">
+    <div class="card-box">
+        {% for item in items %}
+        <div class="cart-item" data-product-name="{{ item.name }}">
+            <div class="cart-item-info">
+                <img src="{{ url_for('static', filename='images/' + item.image_filename) }}" alt="{{ item.name }}" class="cart-item-img">
+                <div>
+                    <div class="product-title">{{ item.name }}</div>
+                    <div class="product-desc" style="margin-bottom: 0;">₹{{ "{:,}".format(item.price) }} each</div>
+                </div>
+            </div>
+
+            <div class="qty-controls">
+                <form method="post" action="{{ url_for('update_cart') }}" style="display:inline;">
+                    <input type="hidden" name="cart_id" value="{{ item.cart_id }}">
+                    <input type="hidden" name="action" value="decrease">
+                    <button type="submit" class="qty-btn" id="qty-dec-{{ item.cart_id }}">-</button>
+                </form>
+                <span id="qty-val-{{ item.cart_id }}">{{ item.quantity }}</span>
+                <form method="post" action="{{ url_for('update_cart') }}" style="display:inline;">
+                    <input type="hidden" name="cart_id" value="{{ item.cart_id }}">
+                    <input type="hidden" name="action" value="increase">
+                    <button type="submit" class="qty-btn" id="qty-inc-{{ item.cart_id }}">+</button>
+                </form>
+            </div>
+
+            <form method="post" action="{{ url_for('remove_from_cart', cart_id=item.cart_id) }}">
+                <button type="submit" class="btn-danger remove-btn" id="remove-btn-{{ item.cart_id }}">Remove</button>
+            </form>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="card-box">
+        <h3 style="margin-bottom: 16px;">Order Summary</h3>
+        <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="cart-subtotal">₹{{ "{:,}".format(subtotal) }}</span>
+        </div>
+        <div class="summary-row">
+            <span>Delivery Charge</span>
+            <span id="cart-delivery">₹{{ "{:,}".format(delivery_charge) }}</span>
+        </div>
+        <div class="summary-total">
+            <span>Total</span>
+            <span id="cart-total">₹{{ "{:,}".format(total) }}</span>
+        </div>
+        <a href="{{ url_for('checkout') }}" class="btn-primary" id="checkout-btn">Checkout</a>
+    </div>
+</div>
+{% else %}
+<div class="empty-state" id="empty-cart-msg">
+    <h3>Your cart is empty</h3>
+    <p>Looks like you haven't added any electronics yet.</p>
+    <a href="{{ url_for('products') }}" class="btn-secondary" id="continue-shopping-btn">Continue Shopping</a>
+</div>
+{% endif %}
+{% endblock %}

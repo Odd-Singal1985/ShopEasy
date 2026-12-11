@@ -1,0 +1,4 @@
+test_id,description,email,password,expected_result,expected_text
+TC04,Login with valid credentials,student@shopeasy.com,password123,success,Smart Electronics
+TC05,Login with wrong password,student@shopeasy.com,wrongpass99,error,Invalid email or password.
+TC06,Login with empty fields,,,error,Email and password are required.

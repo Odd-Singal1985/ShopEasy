@@ -1,0 +1,4 @@
+test_id,description,name,email,mobile,password,unique_email,expected_result,expected_text
+TC01,Register with valid data,Ananya Verma,ananya@shopeasy.com,9876543211,pass1234,true,success,Registration successful. Please log in.
+TC02,Register with an already-used email,Rahul Sharma,student@shopeasy.com,9876543210,pass1234,false,error,Email is already registered.
+TC03,Register with invalid mobile number,Karan Mehta,karan@shopeasy.com,12345,pass1234,true,error,Enter a valid 10-digit mobile number.

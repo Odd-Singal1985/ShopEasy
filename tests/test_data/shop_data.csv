@@ -1,0 +1,2 @@
+test_id,description,search_existing,search_nonexistent,no_products_msg,product_name,full_name,address,mobile,order_success_msg
+SHOP,Shop and checkout flow data,Wireless Earbuds,NonExistentGadgetXYZ,No products found,Wireless Earbuds,Rahul Sharma,12 MG Road Bengaluru 560001,9876543210,Order placed successfully!

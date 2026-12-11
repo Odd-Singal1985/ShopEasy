@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Register - ShopEasy{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <h2>Create account</h2>
+        <p class="auth-subtitle">Join ShopEasy to shop electronics</p>
+
+        <form method="post" action="{{ url_for('register') }}" novalidate>
+            <div class="form-group">
+                <label for="reg-name">Full Name</label>
+                <input type="text" id="reg-name" name="name" value="{{ form_data.name }}" placeholder="Rahul Sharma">
+                {% if errors.get('name') %}
+                <div class="field-error" id="err-name">{{ errors['name'] }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="reg-email">Email</label>
+                <input type="email" id="reg-email" name="email" value="{{ form_data.email }}" placeholder="you@example.com">
+                {% if errors.get('email') %}
+                <div class="field-error" id="err-email">{{ errors['email'] }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="reg-mobile">Mobile Number</label>
+                <input type="text" id="reg-mobile" name="mobile" value="{{ form_data.mobile }}" placeholder="10-digit mobile number">
+                {% if errors.get('mobile') %}
+                <div class="field-error" id="err-mobile">{{ errors['mobile'] }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="reg-password">Password</label>
+                <input type="password" id="reg-password" name="password" placeholder="At least 6 characters">
+                {% if errors.get('password') %}
+                <div class="field-error" id="err-password">{{ errors['password'] }}</div>
+                {% endif %}
+            </div>
+
+            <button type="submit" id="register-btn" class="btn-primary">Register</button>
+        </form>
+
+        <div class="auth-footer">
+            Already have an account? <a href="{{ url_for('login') }}" id="go-to-login">Sign in</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
